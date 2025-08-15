@@ -1,0 +1,12 @@
+In this library, the naming conventions are camelCase for Lightning Web Components. Below is a high level overview of the top level components in the repo:
+
+| Component Name | Description | Component Type |
+|----------------|-------------|----------------|
+| [**TaskTrigger**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/triggers/TaskTrigger.trigger) | Apex Trigger on Task to handle updates and initiate project completion recalculations, after insert to handle platform event. | Apex Trigger |
+| [**OpportunityLineItemTrigger**](https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_opportunitylineitem.htm) | Trigger on OpportunityLineItem that runs after insert or update to detect changes in OLI values. Calls ProjectTrackerService to recalculate project completion progress for related Opportunities. | Apex Trigger |
+| [**ProjectTrackerUtil**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/classes/ProjectTrackerUtil.cls) | Utility class for appending text to an existing string with newline separation. Ensures the result stays within 30,000 characters by trimming older content if needed. | Apex Class |
+| [**TaskRollupService**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/classes/TaskRollupService.cls) | Service class to roll up completed task values to related Opportunity Line Items. | Apex Class |
+| [**ProjectTrackerService**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/classes/ProjectTrackerService.cls) | Main business logic class for calculating project completion and applying 80% stamping rules. | Apex Class |
+| [**ProjectTaskController**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/classes/ProjectTaskController.cls) | Apex controller to fetch and update Task data for the LWC UI. | Apex Class |
+| [**ProjectTracker_Tests**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/classes/ProjectTracker_Tests.cls) | Unit test class covering triggers and services for project tracking logic. | Apex Test Class |
+| [**projectTaskManager**](https://github.com/gaurav963k/ProjectPhaseCompletionTracker/blob/main/force-app/main/default/lwc/projectTaskManager) | Lightning Web Component to display and manage tasks related to an Opportunity. | LWC Component |
