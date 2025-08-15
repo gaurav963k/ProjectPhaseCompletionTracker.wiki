@@ -21,3 +21,9 @@
 | `Contributed_Value__c` | Currency(16, 2) | Value added toward OLI completion |
 | `Is_Internal_Task__c` | Checkbox | Default: `false` |
 | `Opportunity_Product__c` | Lookup | Link to **OpportunityLineItem** |
+
+
+### **Platform Event - Task_Change_Notification__e**
+| Field | Type | Notes |
+|-------|------|-------|
+| `OpportunityId__c` | Text(18) | It will capture the opportunity id after task insertion to reload the lwc tracker component. |
